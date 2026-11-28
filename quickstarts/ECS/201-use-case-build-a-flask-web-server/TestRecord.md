@@ -1,3 +1,17 @@
+## 28 Nov 2026 08:10 UTC
+
+success: false
+
+### Versions
+
+Terraform v1.14.3
+on linux_amd64
++ provider registry.terraform.io/aliyun/alicloud v2.3.0
++ provider registry.terraform.io/hashicorp/null v3.3.2
+
+### Error
+
+Apply: running terraform apply failed.
 ## 21 Nov 2026 07:49 UTC
 
 success: true

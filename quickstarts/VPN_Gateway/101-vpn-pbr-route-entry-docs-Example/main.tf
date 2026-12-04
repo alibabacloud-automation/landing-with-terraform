@@ -10,7 +10,8 @@ variable "name" {
   default = "terraform-example"
 }
 
-data "alicloud_vpn_gateways" "default" {
+variable "vpn_gateway_id" {
+  description = "The ID of an existing active IPsec VPN gateway that supports dual-tunnel IPsec connections and BGP."
 }
 
 resource "alicloud_vpn_customer_gateway" "defaultCustomerGateway" {
@@ -28,7 +29,7 @@ resource "alicloud_vpn_customer_gateway" "changeCustomerGateway" {
 }
 
 resource "alicloud_vpn_connection" "default" {
-  vpn_gateway_id      = data.alicloud_vpn_gateways.default.ids.0
+  vpn_gateway_id      = var.vpn_gateway_id
   vpn_connection_name = var.name
   local_subnet = [
     "3.0.0.0/24"
@@ -103,7 +104,7 @@ resource "alicloud_vpn_connection" "default" {
 
 
 resource "alicloud_vpn_pbr_route_entry" "default" {
-  vpn_gateway_id = data.alicloud_vpn_gateways.default.ids.0
+  vpn_gateway_id = var.vpn_gateway_id
   route_source   = "192.168.1.0/24"
   route_dest     = "10.0.0.0/24"
   next_hop       = alicloud_vpn_connection.default.id

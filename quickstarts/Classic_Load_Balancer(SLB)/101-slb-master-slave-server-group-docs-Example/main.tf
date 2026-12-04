@@ -1,5 +1,13 @@
+terraform {
+  required_providers {
+    alicloud = {
+      source = "aliyun/alicloud"
+    }
+  }
+}
+
 data "alicloud_zones" "ms_server_group" {
-  available_disk_category     = "cloud_efficiency"
+  available_disk_category     = "cloud_essd"
   available_resource_creation = "VSwitch"
 }
 
@@ -8,12 +16,14 @@ data "alicloud_instance_types" "ms_server_group" {
   cpu_core_count       = 2
   memory_size          = 8
   instance_type_family = "ecs.g6"
+  system_disk_category = "cloud_essd"
 }
 
 data "alicloud_images" "image" {
-  name_regex  = "^ubuntu_18.*64"
-  most_recent = true
-  owners      = "system"
+  instance_type = data.alicloud_instance_types.ms_server_group.instance_types[0].id
+  name_regex    = "^ubuntu_18.*64"
+  most_recent   = true
+  owners        = "system"
 }
 
 variable "slb_master_slave_server_group" {
@@ -47,7 +57,7 @@ resource "alicloud_instance" "ms_server_group" {
   internet_max_bandwidth_out = "10"
   availability_zone          = data.alicloud_zones.ms_server_group.zones[0].id
   instance_charge_type       = "PostPaid"
-  system_disk_category       = "cloud_efficiency"
+  system_disk_category       = "cloud_essd"
   vswitch_id                 = alicloud_vswitch.main.id
 }
 
@@ -77,6 +87,7 @@ resource "alicloud_slb_master_slave_server_group" "group" {
     port        = 100
     weight      = 100
     server_type = "Master"
+    description = "master-server"
   }
 
   servers {
@@ -84,6 +95,7 @@ resource "alicloud_slb_master_slave_server_group" "group" {
     port        = 100
     weight      = 100
     server_type = "Slave"
+    description = "slave-server"
   }
 }
 

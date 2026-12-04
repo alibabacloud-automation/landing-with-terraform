@@ -1,5 +1,5 @@
 variable "name" {
-  default = "tf-testaccoossetting"
+  default = "tf-example-oos-setting"
 }
 
 resource "alicloud_oss_bucket" "default" {

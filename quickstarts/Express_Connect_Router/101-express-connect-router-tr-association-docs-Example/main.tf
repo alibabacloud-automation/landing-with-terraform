@@ -1,3 +1,11 @@
+terraform {
+  required_providers {
+    alicloud = {
+      source = "aliyun/alicloud"
+    }
+  }
+}
+
 variable "name" {
   default = "terraform-example"
 }
@@ -52,4 +60,7 @@ resource "alicloud_express_connect_router_tr_association" "default" {
   ]
   transit_router_id     = alicloud_cen_transit_router.defaultRYcjsc.transit_router_id
   association_region_id = "cn-hangzhou"
+  create_attachment     = true
+  allowed_prefixes_mode = "MatchMode"
+  description           = "tf-testacc-description"
 }

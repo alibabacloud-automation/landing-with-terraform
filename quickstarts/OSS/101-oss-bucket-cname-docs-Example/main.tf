@@ -13,7 +13,7 @@ resource "alicloud_oss_bucket" "CreateBucket" {
 
 resource "alicloud_oss_bucket_cname_token" "defaultZaWJfG" {
   bucket = alicloud_oss_bucket.CreateBucket.bucket
-  domain = "tftestacc.com"
+  domain = "tf-example-acc.com"
 }
 
 resource "alicloud_alidns_record" "defaultnHqm5p" {
@@ -21,7 +21,7 @@ resource "alicloud_alidns_record" "defaultnHqm5p" {
   line        = "default"
   rr          = "_dnsauth"
   type        = "TXT"
-  domain_name = "tftestacc.com"
+  domain_name = "tf-example-acc.com"
   priority    = "1"
   value       = alicloud_oss_bucket_cname_token.defaultZaWJfG.token
   ttl         = "600"

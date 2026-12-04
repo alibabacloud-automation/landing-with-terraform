@@ -21,11 +21,11 @@ No modules.
 | [alicloud_vpn_customer_gateway.changeCustomerGateway](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/vpn_customer_gateway) | resource |
 | [alicloud_vpn_customer_gateway.defaultCustomerGateway](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/vpn_customer_gateway) | resource |
 | [alicloud_vpn_pbr_route_entry.default](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/vpn_pbr_route_entry) | resource |
-| [alicloud_vpn_gateways.default](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/data-sources/vpn_gateways) | data source |
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | <a name="input_name"></a> [name](#input\_name) | n/a | `string` | `"terraform-example"` | no |
+| <a name="input_vpn_gateway_id"></a> [vpn\_gateway\_id](#input\_vpn\_gateway\_id) | The ID of an existing active IPsec VPN gateway that supports dual-tunnel IPsec connections and BGP. | `any` | n/a | yes |
 <!-- END_TF_DOCS -->

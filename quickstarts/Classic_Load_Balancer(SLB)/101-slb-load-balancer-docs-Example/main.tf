@@ -1,3 +1,11 @@
+terraform {
+  required_providers {
+    alicloud = {
+      source = "aliyun/alicloud"
+    }
+  }
+}
+
 # Create a intranet SLB instance
 variable "slb_load_balancer_name" {
   default = "forSlbLoadBalancer"
@@ -22,6 +30,7 @@ resource "alicloud_slb_load_balancer" "load_balancer" {
   load_balancer_name = var.slb_load_balancer_name
   address_type       = "intranet"
   load_balancer_spec = "slb.s2.small"
+  vpc_id             = alicloud_vpc.load_balancer.id
   vswitch_id         = alicloud_vswitch.load_balancer.id
   tags = {
     info = "create for internet"

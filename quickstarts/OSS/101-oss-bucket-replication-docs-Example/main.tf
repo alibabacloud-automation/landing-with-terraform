@@ -14,21 +14,21 @@ resource "alicloud_oss_bucket" "bucket_dest" {
 resource "alicloud_ram_role" "role" {
   role_name                   = "example-role-${random_integer.default.result}"
   assume_role_policy_document = <<EOF
-		{
-		  "Statement": [
-			{
-			  "Action": "sts:AssumeRole",
-			  "Effect": "Allow",
-			  "Principal": {
-				"Service": [
-				  "oss.aliyuncs.com"
-				]
-			  }
-			}
-		  ],
-		  "Version": "1"
-		}
-	  	EOF
+  {
+    "Statement": [
+   {
+     "Action": "sts:AssumeRole",
+     "Effect": "Allow",
+     "Principal": {
+    "Service": [
+      "oss.aliyuncs.com"
+    ]
+     }
+   }
+    ],
+    "Version": "1"
+  }
+    EOF
   description                 = "this is a test"
   force                       = true
 }
@@ -36,21 +36,21 @@ resource "alicloud_ram_role" "role" {
 resource "alicloud_ram_policy" "policy" {
   policy_name     = "example-policy-${random_integer.default.result}"
   policy_document = <<EOF
-		{
-		  "Statement": [
-			{
-			  "Action": [
-				"*"
-			  ],
-			  "Effect": "Allow",
-			  "Resource": [
-				"*"
-			  ]
-			}
-		  ],
-			"Version": "1"
-		}
-		EOF
+  {
+    "Statement": [
+   {
+     "Action": [
+    "*"
+     ],
+     "Effect": "Allow",
+     "Resource": [
+    "*"
+     ]
+   }
+    ],
+   "Version": "1"
+  }
+  EOF
   description     = "this is a policy test"
   force           = true
 }

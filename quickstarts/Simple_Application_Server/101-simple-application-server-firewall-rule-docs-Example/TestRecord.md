@@ -1,3 +1,16 @@
+## 05 Dec 2026 09:47 UTC
+
+success: false
+
+### Versions
+
+Terraform v1.14.3
+on linux_amd64
++ provider registry.terraform.io/aliyun/alicloud v2.4.0
+
+### Error
+
+Destroy: running terraform destroy failed.
 ## 07 Nov 2026 08:49 UTC
 
 success: false

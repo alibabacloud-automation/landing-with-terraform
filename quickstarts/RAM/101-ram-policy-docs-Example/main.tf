@@ -1,3 +1,11 @@
+terraform {
+  required_providers {
+    alicloud = {
+      source = "aliyun/alicloud"
+    }
+  }
+}
+
 # Create a new RAM Policy.
 resource "random_integer" "default" {
   min = 10000
@@ -6,7 +14,7 @@ resource "random_integer" "default" {
 
 resource "alicloud_ram_policy" "policy" {
   policy_name     = "tf-example-${random_integer.default.result}"
-  policy_document = <<EOF
+  policy_document = <<-EOF
   {
     "Statement": [
       {

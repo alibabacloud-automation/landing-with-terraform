@@ -1,3 +1,11 @@
+terraform {
+  required_providers {
+    alicloud = {
+      source = "aliyun/alicloud"
+    }
+  }
+}
+
 variable "name" {
   default = "tf_example"
 }
@@ -33,8 +41,8 @@ resource "alicloud_vswitch" "example" {
 }
 
 resource "alicloud_security_group" "example" {
-  name   = var.name
-  vpc_id = alicloud_vpc.example.id
+  security_group_name = var.name
+  vpc_id              = alicloud_vpc.example.id
 }
 
 resource "alicloud_db_instance" "example" {
@@ -42,7 +50,7 @@ resource "alicloud_db_instance" "example" {
   engine_version           = "8.0"
   category                 = "HighAvailability"
   instance_type            = data.alicloud_db_instance_classes.example.instance_classes.0.instance_class
-  instance_storage         = data.alicloud_db_instance_classes.example.instance_classes.0.storage_range.min
+  instance_storage         = data.alicloud_db_instance_classes.example.instance_classes.0.storage_range.0.min
   instance_charge_type     = "Postpaid"
   instance_name            = var.name
   vswitch_id               = join(",", alicloud_vswitch.example.*.id)

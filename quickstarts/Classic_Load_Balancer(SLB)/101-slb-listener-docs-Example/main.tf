@@ -1,14 +1,17 @@
+terraform {
+  required_providers {
+    alicloud = {
+      source = "aliyun/alicloud"
+    }
+  }
+}
+
 variable "name" {
   default = "tf-example"
 }
 
-resource "random_integer" "default" {
-  min = 10000
-  max = 99999
-}
-
 resource "alicloud_slb_load_balancer" "listener" {
-  load_balancer_name   = "${var.name}-${random_integer.default.result}"
+  load_balancer_name   = var.name
   internet_charge_type = "PayByTraffic"
   address_type         = "internet"
   instance_charge_type = "PayByCLCU"
@@ -45,18 +48,20 @@ resource "alicloud_slb_listener" "listener" {
 }
 
 resource "alicloud_slb_acl" "listener" {
-  name       = "${var.name}-${random_integer.default.result}"
+  name       = var.name
   ip_version = "ipv4"
 }
 
-resource "alicloud_slb_acl_entry_attachment" "first" {
-  acl_id  = alicloud_slb_acl.listener.id
-  entry   = "10.10.10.0/24"
-  comment = "first"
-}
+resource "alicloud_slb_acl_entry_attachment" "default" {
+  acl_id = alicloud_slb_acl.listener.id
 
-resource "alicloud_slb_acl_entry_attachment" "second" {
-  acl_id  = alicloud_slb_acl.listener.id
-  entry   = "168.10.10.0/24"
-  comment = "second"
+  entries {
+    entry   = "10.10.10.0/24"
+    comment = "first"
+  }
+
+  entries {
+    entry   = "168.10.10.0/24"
+    comment = "second"
+  }
 }

@@ -18,10 +18,12 @@ No modules.
 | Name | Type |
 |------|------|
 | [alicloud_cms_alert_rule_v2.default](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/cms_alert_rule_v2) | resource |
+| [alicloud_cms_workspace.default](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/cms_workspace) | resource |
+| [alicloud_log_project.default](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/log_project) | resource |
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| <a name="input_name"></a> [name](#input\_name) | n/a | `string` | `"terraform-example"` | no |
+| <a name="input_name"></a> [name](#input\_name) | n/a | `string` | `"tf-cms-alert-v2-r"` | no |
 <!-- END_TF_DOCS -->

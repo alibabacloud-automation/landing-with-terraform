@@ -1,3 +1,14 @@
+terraform {
+  required_providers {
+    alicloud = {
+      source = "aliyun/alicloud"
+    }
+    random = {
+      source = "hashicorp/random"
+    }
+  }
+}
+
 resource "random_integer" "default" {
   max = 99999
   min = 10000

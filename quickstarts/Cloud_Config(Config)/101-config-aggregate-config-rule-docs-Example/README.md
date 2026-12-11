@@ -8,6 +8,7 @@ This example is used to create a `alicloud_config_aggregate_config_rule` resourc
 | Name | Version |
 |------|---------|
 | <a name="provider_alicloud"></a> [alicloud](#provider\_alicloud) | n/a |
+| <a name="provider_random"></a> [random](#provider\_random) | n/a |
 
 ## Modules
 
@@ -18,12 +19,10 @@ No modules.
 | Name | Type |
 |------|------|
 | [alicloud_config_aggregate_config_rule.default](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/config_aggregate_config_rule) | resource |
-| [alicloud_config_aggregator.default](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/config_aggregator) | resource |
-| [alicloud_resource_manager_accounts.default](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/data-sources/resource_manager_accounts) | data source |
+| [random_integer.suffix](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/integer) | resource |
+| [alicloud_config_aggregators.example](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/data-sources/config_aggregators) | data source |
 
 ## Inputs
 
-| Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
-| <a name="input_name"></a> [name](#input\_name) | n/a | `string` | `"tf-example"` | no |
+No inputs.
 <!-- END_TF_DOCS -->    

@@ -1,3 +1,14 @@
+terraform {
+  required_providers {
+    alicloud = {
+      source = "aliyun/alicloud"
+    }
+    random = {
+      source = "hashicorp/random"
+    }
+  }
+}
+
 variable "name" {
   default = "terraform-example"
 }

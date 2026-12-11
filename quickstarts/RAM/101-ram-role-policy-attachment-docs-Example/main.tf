@@ -1,7 +1,7 @@
 # Create a RAM Role Policy attachment.
 resource "alicloud_ram_role" "role" {
   role_name                   = "roleName"
-  assume_role_policy_document = <<EOF
+  assume_role_policy_document = <<-EOF
     {
       "Statement": [
         {
@@ -9,7 +9,7 @@ resource "alicloud_ram_role" "role" {
           "Effect": "Allow",
           "Principal": {
             "Service": [
-              "apigateway.aliyuncs.com", 
+              "apigateway.aliyuncs.com",
               "ecs.aliyuncs.com"
             ]
           }
@@ -28,7 +28,7 @@ resource "random_integer" "default" {
 
 resource "alicloud_ram_policy" "policy" {
   policy_name     = "tf-example-${random_integer.default.result}"
-  policy_document = <<EOF
+  policy_document = <<-EOF
   {
     "Statement": [
       {

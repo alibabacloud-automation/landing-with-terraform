@@ -19,9 +19,10 @@ No modules.
 |------|------|
 | [alicloud_apig_gateway.default](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/apig_gateway) | resource |
 | [alicloud_apig_policy.default](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/apig_policy) | resource |
+| [alicloud_apig_policy_attachment.default](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/apig_policy_attachment) | resource |
 | [alicloud_apig_service.default](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/apig_service) | resource |
-| [alicloud_vpc.default](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/vpc) | resource |
-| [alicloud_vswitch.default](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/vswitch) | resource |
+| [alicloud_vpcs.default](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/data-sources/vpcs) | data source |
+| [alicloud_vswitches.default](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/data-sources/vswitches) | data source |
 
 ## Inputs
 

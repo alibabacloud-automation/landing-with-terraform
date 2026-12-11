@@ -98,7 +98,7 @@ spec:
       app: arms-prometheus-ack-arms-prometheus
       release: arms-prometheus
   namespaceSelector:
-    any: true    
+    any: true
   podMetricsEndpoints:
   - interval: 30s
     targetPort: 9335

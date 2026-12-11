@@ -1,3 +1,11 @@
+terraform {
+  required_providers {
+    alicloud = {
+      source = "aliyun/alicloud"
+    }
+  }
+}
+
 variable "name" {
   default = "terraform-example"
 }
@@ -6,50 +14,53 @@ provider "alicloud" {
   region = "cn-hangzhou"
 }
 
-resource "alicloud_vpc" "default" {
-  vpc_name   = "${var.name}-vpc"
-  cidr_block = "192.168.0.0/16"
+data "alicloud_vpcs" "default" {
+  name_regex = "^default-NODELETING$"
 }
 
-resource "alicloud_vswitch" "default" {
-  vswitch_name = "${var.name}-vsw"
-  vpc_id       = alicloud_vpc.default.id
-  zone_id      = "cn-hangzhou-b"
-  cidr_block   = "192.168.15.0/24"
+data "alicloud_vswitches" "default" {
+  vpc_id = data.alicloud_vpcs.default.ids.0
 }
 
 resource "alicloud_apig_gateway" "default" {
-  gateway_name = "${var.name}-gw"
-  gateway_type = "API"
-  payment_type = "PayAsYouGo"
-  spec         = "apigw.small.x1"
   network_access_config {
-    type = "Intranet"
-  }
-  vpc {
-    vpc_id = alicloud_vpc.default.id
-  }
-  vswitch {
-    vswitch_id = alicloud_vswitch.default.id
+    type = "Internet"
   }
   zone_config {
     select_option = "Auto"
   }
+  vpc {
+    vpc_id = data.alicloud_vpcs.default.ids.0
+  }
+  vswitch {
+    vswitch_id = data.alicloud_vswitches.default.ids.0
+  }
+  gateway_type = "API"
+  payment_type = "PayAsYouGo"
+  gateway_name = "${var.name}gw"
+  spec         = "apigw.small.x1"
 }
 
 resource "alicloud_apig_service" "default" {
-  service_name = "${var.name}-svc"
+  service_name = "${var.name}svc"
   source_type  = "DNS"
   gateway_id   = alicloud_apig_gateway.default.id
   addresses    = ["httpbin.org:8080"]
 }
 
 resource "alicloud_apig_policy" "default" {
-  policy_name          = var.name
-  policy_class_name    = "ServiceTls"
-  policy_config        = "{\"mode\":\"SIMPLE\",\"sni\":\"aaaa\",\"enable\":true}"
+  policy_name       = "${var.name}policy"
+  policy_class_name = "ServiceTls"
+  policy_config     = "{\"enable\":true,\"mode\":\"SIMPLE\",\"sni\":\"aaaa\"}"
+}
+
+# A ServiceTls policy mounted on a GatewayService is environment-independent:
+# the service reports the attachment's environmentId as "*", covering every
+# environment of the gateway.
+resource "alicloud_apig_policy_attachment" "default" {
+  policy_id            = alicloud_apig_policy.default.id
   gateway_id           = alicloud_apig_gateway.default.id
-  environment_id       = alicloud_apig_gateway.default.environments.0.environment_id
+  environment_id       = "*"
+  attach_resource_id   = alicloud_apig_service.default.id
   attach_resource_type = "GatewayService"
-  attach_resource_ids  = [alicloud_apig_service.default.id]
 }

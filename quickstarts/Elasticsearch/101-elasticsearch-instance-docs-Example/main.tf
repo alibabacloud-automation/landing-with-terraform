@@ -15,17 +15,21 @@ resource "alicloud_vswitch" "default" {
 }
 
 resource "alicloud_elasticsearch_instance" "default" {
-  description                      = var.name
-  vswitch_id                       = alicloud_vswitch.default.id
-  password                         = "Examplw1234"
-  version                          = "7.10_with_X-Pack"
-  payment_type                     = "PayAsYouGo"
-  data_node_amount                 = "2"
-  data_node_spec                   = "elasticsearch.sn2ne.large"
-  data_node_disk_size              = "20"
-  data_node_disk_type              = "cloud_ssd"
-  kibana_node_spec                 = "elasticsearch.sn2ne.large"
-  data_node_disk_performance_level = "PL1"
+  description  = var.name
+  vswitch_id   = alicloud_vswitch.default.id
+  password     = "Examplw1234"
+  version      = "7.10_with_X-Pack"
+  payment_type = "PayAsYouGo"
+  data_node_configuration {
+    amount            = 2
+    spec              = "elasticsearch.sn2ne.large"
+    disk              = 20
+    disk_type         = "cloud_ssd"
+    performance_level = "PL1"
+  }
+  kibana_configuration {
+    spec = "elasticsearch.sn2ne.large"
+  }
   tags = {
     Created = "TF",
     For     = "example",

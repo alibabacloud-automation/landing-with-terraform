@@ -17,7 +17,6 @@ No modules.
 
 | Name | Type |
 |------|------|
-| [alicloud_cloud_firewall_instance.default](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/cloud_firewall_instance) | resource |
 | [alicloud_cloud_firewall_ips_config.default](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/cloud_firewall_ips_config) | resource |
 
 ## Inputs

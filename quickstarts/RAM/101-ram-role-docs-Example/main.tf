@@ -1,3 +1,11 @@
+terraform {
+  required_providers {
+    alicloud = {
+      source = "aliyun/alicloud"
+    }
+  }
+}
+
 resource "random_integer" "default" {
   min = 10000
   max = 99999
@@ -21,6 +29,6 @@ resource "alicloud_ram_role" "default" {
     ],
     "Version": "1"
   }
-  EOF
+EOF
   description                 = "this is a role test."
 }

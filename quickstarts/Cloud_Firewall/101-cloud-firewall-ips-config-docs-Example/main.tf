@@ -6,16 +6,8 @@ provider "alicloud" {
   region = "cn-hangzhou"
 }
 
-
-resource "alicloud_cloud_firewall_instance" "default" {
-  payment_type = "PayAsYouGo"
-}
-
 resource "alicloud_cloud_firewall_ips_config" "default" {
-  lang = "zh"
-  depends_on = [
-    "alicloud_cloud_firewall_instance.default"
-  ]
+  lang        = "zh"
   max_sdl     = "1000"
   basic_rules = "1"
   run_mode    = "1"

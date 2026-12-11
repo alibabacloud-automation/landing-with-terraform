@@ -16,7 +16,7 @@ resource "alicloud_ddos_bgp_policy" "default" {
     layer4_rule_list {
       method  = "hex"
       match   = "1"
-      action  = "1"
+      action  = "block"
       limited = "0"
       condition_list {
         arg      = "3C"

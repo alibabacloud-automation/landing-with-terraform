@@ -17,7 +17,6 @@ No modules.
 
 | Name | Type |
 |------|------|
-| [alicloud_esa_site.resource_Site_http_example](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/esa_site) | resource |
 | [alicloud_esa_site_delivery_task.default](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/esa_site_delivery_task) | resource |
 | [alicloud_esa_sites.default](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/data-sources/esa_sites) | data source |
 

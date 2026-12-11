@@ -1,27 +1,36 @@
-variable "name" {
-  default = "tf-example"
-}
-data "alicloud_resource_manager_accounts" "default" {
-  status = "CreateSuccess"
-}
+terraform {
+  required_version = ">= 1.2"
 
-locals {
-  last = length(data.alicloud_resource_manager_accounts.default.accounts) - 1
-}
-
-resource "alicloud_config_aggregator" "default" {
-  aggregator_accounts {
-    account_id   = data.alicloud_resource_manager_accounts.default.accounts[local.last].account_id
-    account_name = data.alicloud_resource_manager_accounts.default.accounts[local.last].display_name
-    account_type = "ResourceDirectory"
+  required_providers {
+    alicloud = {
+      source = "aliyun/alicloud"
+    }
+    random = {
+      source = "hashicorp/random"
+    }
   }
-  aggregator_name = var.name
-  description     = var.name
-  aggregator_type = "CUSTOM"
 }
+
+resource "random_integer" "suffix" {
+  min = 100000
+  max = 999999
+}
+
+data "alicloud_config_aggregators" "example" {
+  name_regex = "^tf-example-config-rules$"
+  status     = "Normal"
+
+  lifecycle {
+    postcondition {
+      condition     = length(self.ids) == 1
+      error_message = "Select exactly one active Cloud Config account group dedicated to this example."
+    }
+  }
+}
+
 resource "alicloud_config_aggregate_config_rule" "default" {
-  aggregate_config_rule_name = "contains-tag"
-  aggregator_id              = alicloud_config_aggregator.default.id
+  aggregate_config_rule_name = "contains-tag-${random_integer.suffix.result}"
+  aggregator_id              = one(data.alicloud_config_aggregators.example.ids)
   config_rule_trigger_types  = "ConfigurationItemChangeNotification"
   source_owner               = "ALIYUN"
   source_identifier          = "contains-tag"

@@ -1,12 +1,36 @@
-data "alicloud_esa_sites" "default" {
-  plan_subscribe_type = "enterpriseplan"
+terraform {
+  required_providers {
+    alicloud = {
+      source = "aliyun/alicloud"
+    }
+  }
+}
+
+provider "alicloud" {
+  region = "cn-hangzhou"
+}
+
+resource "alicloud_esa_rate_plan_instance" "example" {
+  type         = "NS"
+  auto_renew   = "false"
+  period       = "1"
+  payment_type = "Subscription"
+  coverage     = "overseas"
+  auto_pay     = "true"
+  plan_name    = "high"
+}
+
+resource "random_integer" "default" {
+  min = 10000
+  max = 99999
 }
 
 resource "alicloud_esa_site" "example" {
-  site_name   = "compression.example.com"
-  instance_id = data.alicloud_esa_sites.default.sites.0.instance_id
-  coverage    = "domestic"
-  access_type = "NS"
+  site_name    = "compression-${random_integer.default.result}.com"
+  instance_id  = alicloud_esa_rate_plan_instance.example.id
+  coverage     = "overseas"
+  access_type  = "NS"
+  flatten_mode = "flatten_at_root"
 }
 
 resource "alicloud_esa_compression_rule" "default" {

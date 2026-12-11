@@ -1,4 +1,27 @@
-resource "alicloud_slb_ca_certificate" "foo-file" {
-  ca_certificate_name = "tf-testAccSlbCACertificate"
-  ca_certificate      = file("${path.module}/ca_certificate.pem")
+resource "alicloud_slb_ca_certificate" "foo-heredoc" {
+  ca_certificate_name = "tf-exampleSlbCACertificate"
+  ca_certificate      = <<-EOF
+    -----BEGIN CERTIFICATE-----
+    MIIDqjCCApKgAwIBAgIUVb/BVEMwkWhkXYtaaiBwgbEN0HwwDQYJKoZIhvcNAQEL
+    BQAwdTELMAkGA1UEBhMCQ04xEDAOBgNVBAgMB0JlaWppbmcxEDAOBgNVBAcMB0Jl
+    aWppbmcxEDAOBgNVBAoMB0V4YW1wbGUxEjAQBgNVBAsMCVRlcnJhZm9ybTEcMBoG
+    A1UEAwwTc2xiLWNhLWV4YW1wbGUudGVzdDAeFw0yNjEyMDEwODIzMTRaFw0zNjEx
+    MjgwODIzMTRaMHUxCzAJBgNVBAYTAkNOMRAwDgYDVQQIDAdCZWlqaW5nMRAwDgYD
+    VQQHDAdCZWlqaW5nMRAwDgYDVQQKDAdFeGFtcGxlMRIwEAYDVQQLDAlUZXJyYWZv
+    cm0xHDAaBgNVBAMME3NsYi1jYS1leGFtcGxlLnRlc3QwggEiMA0GCSqGSIb3DQEB
+    AQUAA4IBDwAwggEKAoIBAQCj9ihos8jS1sidCihZO6DZHTPWbwp+vtrwCUA6nQZC
+    SyuWhex1k/eCnpP2Z/LCoMy/+/RNWi7R4WH+sCLPs+bf9v1kLwXRxfCshzHjVzh9
+    0LVfvFnGJ5Jx6eVZVtzojB+ux2NgsoT5CkXqwj+jGs0Le8v+nVk7fAl7VR+yqVaC
+    uPhSJ/DPHX0D67Nt4B5DLk2uFcrRBPoAILZI9qIvRh1OFk8OjBt3lBuEX6abpOmD
+    jJ4+ZJPp6fWl0J239nPwz0jYywQQRSH4FLQItCYRi5kGnVdelhHwk7XBczFBlGAM
+    sHAJbRIjAGsfUwMOsY9OOhG7OuS6Tebceu3Pyafzv4DtAgMBAAGjMjAwMB0GA1Ud
+    DgQWBBQC5OzNL9oZz1H1cZGvyvHwYt6qxjAPBgNVHRMBAf8EBTADAQH/MA0GCSqG
+    SIb3DQEBCwUAA4IBAQADaY9caDA6ya8LfHbQkTwDD4U3n0upxkRYQNNEQQuhHgr+
+    MDJAudHfCCsotIRA8R4MPDqUYH2FDwp+dKH2V80/T1JkuKRAVXGYy1ZPLjaz3YPC
+    skWtkSNMcUmfOfYHDNuczFhlwHSmVRX7EqyFxW7QcXr75MTxiNyxXOxZIhBxjx/y
+    Q1moU5tk+xfxZHJA5p3cL/W00JW7sYSFCyIXes57g45lhiF9/1FoJWwcHdashqSO
+    vRJJG9qwaOp++CKkC2ps0wG5rOh6Am2tfLXczwtxc96m1b3PBWFneJqklugIzkq6
+    2GTBVOwcxJxxDV89MCOKumR650Z3LQNRwZgHYPZQ
+    -----END CERTIFICATE-----
+  EOF
 }

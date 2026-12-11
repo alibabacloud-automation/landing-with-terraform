@@ -17,7 +17,7 @@ No modules.
 
 | Name | Type |
 |------|------|
-| [alicloud_slb_ca_certificate.foo-file](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/slb_ca_certificate) | resource |
+| [alicloud_slb_ca_certificate.foo-heredoc](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/slb_ca_certificate) | resource |
 
 ## Inputs
 

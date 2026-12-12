@@ -1,3 +1,17 @@
+## 12 Dec 2026 16:43 UTC
+
+success: false
+
+### Versions
+
+Terraform v1.14.3
+on linux_amd64
++ provider registry.terraform.io/aliyun/alicloud v2.5.0
++ provider registry.terraform.io/hashicorp/random v3.9.1
+
+### Error
+
+Checking diff: running terraform plan for checking diff failed.
 ## 05 Dec 2026 09:04 UTC
 
 success: false

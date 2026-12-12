@@ -1,3 +1,15 @@
+## 12 Dec 2026 18:21 UTC
+
+success: false
+
+### Versions
+
+Terraform v1.14.3
+on linux_amd64
+
+### Error
+
+Init: running terraform init failed.
 ## 05 Dec 2026 10:08 UTC
 
 success: false

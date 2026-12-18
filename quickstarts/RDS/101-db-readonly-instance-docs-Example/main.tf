@@ -18,8 +18,8 @@ resource "alicloud_vswitch" "example" {
 }
 
 resource "alicloud_security_group" "example" {
-  name   = var.name
-  vpc_id = alicloud_vpc.example.id
+  security_group_name = var.name
+  vpc_id              = alicloud_vpc.example.id
 }
 
 resource "alicloud_db_instance" "example" {
@@ -41,4 +41,14 @@ resource "alicloud_db_readonly_instance" "example" {
   instance_type         = alicloud_db_instance.example.instance_type
   instance_name         = "${var.name}readonly"
   vswitch_id            = alicloud_vswitch.example.id
+  # force_restart is required to apply parameters when the instance is created
+  force_restart = true
+  parameters {
+    name  = "delayed_insert_timeout"
+    value = "600"
+  }
+  parameters {
+    name  = "max_length_for_sort_data"
+    value = "2048"
+  }
 }

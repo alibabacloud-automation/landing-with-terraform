@@ -5,15 +5,25 @@ resource "random_integer" "default" {
 
 resource "alicloud_oss_bucket" "bucket_src" {
   bucket = "example-src-${random_integer.default.result}"
+
+  # Delete marker replication requires versioning on both buckets.
+  versioning {
+    status = "Enabled"
+  }
 }
 
 resource "alicloud_oss_bucket" "bucket_dest" {
   bucket = "example-dest-${random_integer.default.result}"
+
+  # Delete marker replication requires versioning on both buckets.
+  versioning {
+    status = "Enabled"
+  }
 }
 
 resource "alicloud_ram_role" "role" {
   role_name                   = "example-role-${random_integer.default.result}"
-  assume_role_policy_document = <<EOF
+  assume_role_policy_document = <<-EOF
   {
     "Statement": [
    {
@@ -35,7 +45,7 @@ resource "alicloud_ram_role" "role" {
 
 resource "alicloud_ram_policy" "policy" {
   policy_name     = "example-policy-${random_integer.default.result}"
-  policy_document = <<EOF
+  policy_document = <<-EOF
   {
     "Statement": [
    {
@@ -84,6 +94,9 @@ resource "alicloud_oss_bucket_replication" "cross-region-replication" {
   }
   source_selection_criteria {
     sse_kms_encrypted_objects {
+      status = "Enabled"
+    }
+    incremental_delete_marker {
       status = "Enabled"
     }
   }

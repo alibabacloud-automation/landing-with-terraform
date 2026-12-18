@@ -26,6 +26,7 @@ data "alicloud_db_instance_classes" "example" {
   instance_charge_type     = "PostPaid"
   category                 = "Basic"
   db_instance_storage_type = "cloud_essd"
+  db_instance_class        = "mysql.n2.medium.1"
 }
 
 resource "alicloud_vpc" "example" {
@@ -50,7 +51,7 @@ resource "alicloud_db_instance" "example" {
   engine                   = "MySQL"
   engine_version           = "8.0"
   instance_type            = data.alicloud_db_instance_classes.example.instance_classes.0.instance_class
-  instance_storage         = data.alicloud_db_instance_classes.example.instance_classes.0.storage_range.min
+  instance_storage         = data.alicloud_db_instance_classes.example.instance_classes.0.storage_range.0.min
   instance_charge_type     = "Postpaid"
   instance_name            = format("%s_%d", var.name, count.index + 1)
   vswitch_id               = alicloud_vswitch.example.id
@@ -67,9 +68,9 @@ resource "alicloud_rds_account" "example" {
 }
 
 resource "alicloud_db_database" "example" {
-  count       = 2
-  instance_id = alicloud_db_instance.example[count.index].id
-  name        = format("%s_%d", var.name, count.index + 1)
+  count          = 2
+  instance_id    = alicloud_db_instance.example[count.index].id
+  data_base_name = format("%s_%d", var.name, count.index + 1)
 }
 
 resource "alicloud_db_account_privilege" "example" {
@@ -77,7 +78,7 @@ resource "alicloud_db_account_privilege" "example" {
   instance_id  = alicloud_db_instance.example[count.index].id
   account_name = alicloud_rds_account.example[count.index].account_name
   privilege    = "ReadWrite"
-  db_names     = [alicloud_db_database.example[count.index].name]
+  db_names     = [alicloud_db_database.example[count.index].data_base_name]
 }
 
 resource "alicloud_dts_synchronization_instance" "example" {
@@ -107,11 +108,10 @@ resource "alicloud_dts_synchronization_job" "example" {
   destination_endpoint_password      = alicloud_rds_account.example.1.account_password
   db_list = jsonencode(
     {
-      "${alicloud_db_database.example.0.name}" = { name = alicloud_db_database.example.1.name, all = true }
+      "${alicloud_db_database.example.0.data_base_name}" = { name = alicloud_db_database.example.1.data_base_name, all = true }
     }
   )
   structure_initialization = true
   data_initialization      = true
   data_synchronization     = true
-  status                   = "Synchronizing"
 }

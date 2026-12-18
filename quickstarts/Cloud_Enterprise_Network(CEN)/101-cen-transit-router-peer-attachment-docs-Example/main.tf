@@ -55,5 +55,5 @@ resource "alicloud_cen_transit_router_peer_attachment" "example" {
   cen_bandwidth_package_id              = alicloud_cen_bandwidth_package_attachment.example.bandwidth_package_id
   bandwidth                             = 5
   transit_router_attachment_description = var.name
-  transit_router_attachment_name        = var.name
+  transit_router_peer_attachment_name   = var.name
 }

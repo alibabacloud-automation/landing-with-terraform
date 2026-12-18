@@ -1,3 +1,9 @@
+# The example's zones, IP-type backend and listener are verified in this
+# region, so the region is pinned to keep the example deterministic.
+provider "alicloud" {
+  region = "cn-hangzhou"
+}
+
 variable "name" {
   default = "tf_example"
 }
@@ -6,17 +12,6 @@ data "alicloud_alb_zones" "default" {
 }
 
 data "alicloud_resource_manager_resource_groups" "default" {
-}
-
-data "alicloud_instance_types" "default" {
-  availability_zone = data.alicloud_alb_zones.default.zones.0.id
-  cpu_core_count    = 1
-  memory_size       = 2
-}
-
-data "alicloud_images" "default" {
-  name_regex = "^ubuntu_18.*64"
-  owners     = "system"
 }
 
 resource "alicloud_vpc" "default" {
@@ -30,12 +25,6 @@ resource "alicloud_vswitch" "default" {
   cidr_block   = format("10.4.%d.0/24", count.index + 1)
   zone_id      = data.alicloud_alb_zones.default.zones[count.index].id
   vswitch_name = format("${var.name}_%d", count.index + 1)
-}
-
-resource "alicloud_security_group" "default" {
-  security_group_name = var.name
-  description         = var.name
-  vpc_id              = alicloud_vpc.default.id
 }
 
 resource "alicloud_alb_load_balancer" "default" {
@@ -64,17 +53,9 @@ resource "alicloud_alb_load_balancer" "default" {
   }
 }
 
-resource "alicloud_instance" "default" {
-  availability_zone = data.alicloud_alb_zones.default.zones.0.id
-  instance_name     = var.name
-  image_id          = data.alicloud_images.default.images.0.id
-  instance_type     = data.alicloud_instance_types.default.instance_types.0.id
-  security_groups   = [alicloud_security_group.default.id]
-  vswitch_id        = alicloud_vswitch.default.0.id
-}
-
 resource "alicloud_alb_server_group" "default" {
   protocol          = "HTTP"
+  server_group_type = "Ip"
   vpc_id            = alicloud_vpc.default.id
   server_group_name = var.name
   resource_group_id = data.alicloud_resource_manager_resource_groups.default.groups.0.id
@@ -100,9 +81,11 @@ resource "alicloud_alb_server_group" "default" {
   servers {
     description = var.name
     port        = 80
-    server_id   = alicloud_instance.default.id
-    server_ip   = alicloud_instance.default.private_ip
-    server_type = "Ecs"
+    # The server group type is Ip, so the backend is addressed by an IP
+    # address inside the VPC directly, without any ECS instance dependency.
+    server_id   = cidrhost(alicloud_vswitch.default[0].cidr_block, 2)
+    server_ip   = cidrhost(alicloud_vswitch.default[0].cidr_block, 2)
+    server_type = "Ip"
     weight      = 10
   }
 }

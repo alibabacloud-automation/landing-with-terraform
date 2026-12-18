@@ -24,14 +24,14 @@ resource "alicloud_elasticsearch_instance" "default" {
     amount            = 2
     spec              = "elasticsearch.sn2ne.large"
     disk              = 20
-    disk_type         = "cloud_ssd"
+    disk_type         = "cloud_essd"
     performance_level = "PL1"
   }
   kibana_configuration {
     spec = "elasticsearch.sn2ne.large"
   }
   tags = {
-    Created = "TF",
-    For     = "example",
+    Created = "TF"
+    For     = "example"
   }
 }

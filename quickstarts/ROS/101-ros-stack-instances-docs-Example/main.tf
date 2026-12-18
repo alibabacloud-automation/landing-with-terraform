@@ -1,5 +1,5 @@
 variable "name" {
-  default = "tf-example"
+  default = "tf-example-si"
 }
 
 data "alicloud_account" "this" {

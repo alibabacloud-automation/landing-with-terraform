@@ -1,19 +1,25 @@
 variable "name" {
   default = "tf-example"
 }
+
+variable "directory_id" {
+  description = "The ID of an existing CloudSSO directory to reuse. Leave empty to create a new directory."
+  default     = ""
+}
+
 provider "alicloud" {
   region = "cn-shanghai"
 }
-data "alicloud_cloud_sso_directories" "default" {}
+
 data "alicloud_resource_manager_resource_directories" "default" {}
 
 resource "alicloud_cloud_sso_directory" "default" {
-  count          = length(data.alicloud_cloud_sso_directories.default.ids) > 0 ? 0 : 1
+  count          = var.directory_id == "" ? 1 : 0
   directory_name = var.name
 }
 
 locals {
-  directory_id = length(data.alicloud_cloud_sso_directories.default.ids) > 0 ? data.alicloud_cloud_sso_directories.default.ids[0] : concat(alicloud_cloud_sso_directory.default.*.id, [""])[0]
+  directory_id = var.directory_id != "" ? var.directory_id : one(alicloud_cloud_sso_directory.default[*].id)
 }
 
 resource "random_integer" "default" {

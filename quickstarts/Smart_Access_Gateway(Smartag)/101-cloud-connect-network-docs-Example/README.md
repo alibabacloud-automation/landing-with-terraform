@@ -18,6 +18,7 @@ No modules.
 | Name | Type |
 |------|------|
 | [alicloud_cloud_connect_network.default](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/cloud_connect_network) | resource |
+| [alicloud_resource_manager_resource_groups.default](https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/data-sources/resource_manager_resource_groups) | data source |
 
 ## Inputs
 
